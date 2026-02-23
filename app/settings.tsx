@@ -146,7 +146,8 @@ export default function SettingsScreen() {
           headerStyle: { backgroundColor: Colors.bgCard },
           headerTintColor: Colors.textPrimary,
           headerBackVisible: false,
-          headerLeft: () => (
+          headerLeft: () => null,
+          headerRight: () => (
             <Pressable
               onPress={handleDismiss}
               style={({ pressed }) => [styles.closeBtn, pressed && styles.closeBtnPressed]}
@@ -155,7 +156,6 @@ export default function SettingsScreen() {
               <X size={22} color={Colors.textPrimary} />
             </Pressable>
           ),
-          headerRight: () => null,
         }}
       />
       <ScrollView
