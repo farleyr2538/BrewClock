@@ -34,6 +34,12 @@ export default function TabLayout() {
           tabBarIcon: ({ color, size }) => <Moon size={size} color={color} />,
         }}
       />
+      <Tabs.Screen
+        name="index"
+        options={{
+          href: null,
+        }}
+      />
     </Tabs>
   );
 }
