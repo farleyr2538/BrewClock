@@ -167,10 +167,14 @@ export default function CaffeineScreen() {
 
       <ScrollView style={styles.scrollView} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <View style={styles.headerLeft}>
+          <Pressable
+            onPress={handleSettingsPress}
+            style={({ pressed }) => [styles.headerLeft, pressed && styles.headerLeftPressed]}
+            testID="bedtime-label"
+          >
             <Moon size={16} color={Colors.accentCool} />
             <Text style={styles.headerLabel}>Bed at {formatTime(bedtimeDate)}</Text>
-          </View>
+          </Pressable>
           <Pressable
             onPress={handleSettingsPress}
             style={({ pressed }) => [styles.settingsBtn, pressed && styles.settingsBtnPressed]}
@@ -387,6 +391,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
+  },
+  headerLeftPressed: {
+    opacity: 0.6,
   },
   headerLabel: {
     color: Colors.textSecondary,

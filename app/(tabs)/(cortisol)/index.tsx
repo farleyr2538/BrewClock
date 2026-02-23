@@ -179,10 +179,14 @@ export default function CortisolScreen() {
         ] : [],
       }]}>
         <View style={styles.header}>
-          <View style={styles.headerLeft}>
+          <Pressable
+            onPress={handleSettingsPress}
+            style={({ pressed }) => [styles.headerLeft, pressed && styles.headerLeftPressed]}
+            testID="wake-time-label"
+          >
             <Sun size={16} color={Colors.accent} />
             <Text style={styles.wakeLabel}>Woke at {formatTime(wakeTimeDate)}</Text>
-          </View>
+          </Pressable>
           <Pressable
             onPress={handleSettingsPress}
             style={({ pressed }) => [styles.settingsBtn, pressed && styles.settingsBtnPressed]}
@@ -284,6 +288,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
+  },
+  headerLeftPressed: {
+    opacity: 0.6,
   },
   wakeLabel: {
     color: Colors.textSecondary,
