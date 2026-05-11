@@ -1,0 +1,612 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 70;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A1B2C3D4E5F60001000001 /* BrewClockApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000001 /* BrewClockApp.swift */; };
+		A1B2C3D4E5F60001000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000002 /* ContentView.swift */; };
+		A1B2C3D4E5F60001000003 /* CaffeineModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000003 /* CaffeineModel.swift */; };
+		A1B2C3D4E5F60001000004 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000004 /* AppSettings.swift */; };
+		A1B2C3D4E5F60001000007 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000007 /* SettingsView.swift */; };
+		A1B2C3D4E5F60001000008 /* WakeTimePromptView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000008 /* WakeTimePromptView.swift */; };
+		A1B2C3D4E5F60001000009 /* MorningChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000009 /* MorningChartView.swift */; };
+		A1B2C3D4E5F6000100000A /* AfternoonChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000200000A /* AfternoonChartView.swift */; };
+		A1B2C3D4E5F6000100000B /* AppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000200000B /* AppColors.swift */; };
+		A1B2C3D4E5F6000100000C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000200000C /* Assets.xcassets */; };
+		D4239B252F7A967900CFD045 /* DataSourceInfoBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4239B242F7A967900CFD045 /* DataSourceInfoBox.swift */; };
+		D4239B272F7A968100CFD045 /* TimePickerRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4239B262F7A968100CFD045 /* TimePickerRow.swift */; };
+		D4239B292F7A968600CFD045 /* GreetingIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4239B282F7A968600CFD045 /* GreetingIcon.swift */; };
+		D46E0D9D2FAB3C3700337266 /* MorningTabViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D46E0D9C2FAB3C3700337266 /* MorningTabViewModel.swift */; };
+		D46E0D9F2FAB3C3700337266 /* AfternoonTabViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D46E0D9E2FAB3C3700337266 /* AfternoonTabViewModel.swift */; };
+		D46E0DA12FAB3C3800337266 /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D46E0DA02FAB3C3800337266 /* SettingsViewModel.swift */; };
+		D46E0DA32FAB3C3800337266 /* WakeTimePromptViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D46E0DA22FAB3C3800337266 /* WakeTimePromptViewModel.swift */; };
+		D46E0DA52FAB3C3900337266 /* ContentViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D46E0DA42FAB3C3900337266 /* ContentViewModel.swift */; };
+		D46E0DA72FAB3C3A00337266 /* OnboardingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D46E0DA62FAB3C3A00337266 /* OnboardingViewModel.swift */; };
+		D476929A2F69B926006C92F5 /* HealthKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D47692992F69B926006C92F5 /* HealthKitManager.swift */; };
+		D476929C2F69BCFB006C92F5 /* HealthKitAuthorizationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D476929B2F69BCFB006C92F5 /* HealthKitAuthorizationView.swift */; };
+		D47694592F71C5D2006C92F5 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D47694582F71C5D2006C92F5 /* NotificationManager.swift */; };
+		D476945B2F71C5E7006C92F5 /* NotificationPermissionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D476945A2F71C5E7006C92F5 /* NotificationPermissionView.swift */; };
+		D4DA8A2F2F864C560063E3D3 /* CaffeineStatusCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4DA8A2E2F864C560063E3D3 /* CaffeineStatusCard.swift */; };
+		D4DA8A312F864C5E0063E3D3 /* ChartLegendItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4DA8A302F864C5E0063E3D3 /* ChartLegendItem.swift */; };
+		D4DA8B012F878AA10063E3D3 /* NotificationFrequencyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4DA8AE52F8782B00063E3D3 /* NotificationFrequencyTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D4DA8AFC2F878A630063E3D3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1B2C3D4E5F60009000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A1B2C3D4E5F60006000001;
+			remoteInfo = CaffeineTimingApp;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A1B2C3D4E5F60002000001 /* BrewClockApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewClockApp.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60002000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60002000003 /* CaffeineModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaffeineModel.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60002000004 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60002000007 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60002000008 /* WakeTimePromptView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakeTimePromptView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60002000009 /* MorningChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MorningChartView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000200000A /* AfternoonChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AfternoonChartView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000200000B /* AppColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColors.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000200000C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1B2C3D4E5F60003000001 /* BrewClock.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BrewClock.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D4239B242F7A967900CFD045 /* DataSourceInfoBox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataSourceInfoBox.swift; sourceTree = "<group>"; };
+		D4239B262F7A968100CFD045 /* TimePickerRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimePickerRow.swift; sourceTree = "<group>"; };
+		D4239B282F7A968600CFD045 /* GreetingIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GreetingIcon.swift; sourceTree = "<group>"; };
+		D46E0D9C2FAB3C3700337266 /* MorningTabViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MorningTabViewModel.swift; sourceTree = "<group>"; };
+		D46E0D9E2FAB3C3700337266 /* AfternoonTabViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AfternoonTabViewModel.swift; sourceTree = "<group>"; };
+		D46E0DA02FAB3C3800337266 /* SettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewModel.swift; sourceTree = "<group>"; };
+		D46E0DA22FAB3C3800337266 /* WakeTimePromptViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakeTimePromptViewModel.swift; sourceTree = "<group>"; };
+		D46E0DA42FAB3C3900337266 /* ContentViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentViewModel.swift; sourceTree = "<group>"; };
+		D46E0DA62FAB3C3A00337266 /* OnboardingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewModel.swift; sourceTree = "<group>"; };
+		D47692972F69B7D1006C92F5 /* BrewClock.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = BrewClock.entitlements; sourceTree = "<group>"; };
+		D47692992F69B926006C92F5 /* HealthKitManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitManager.swift; sourceTree = "<group>"; };
+		D476929B2F69BCFB006C92F5 /* HealthKitAuthorizationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitAuthorizationView.swift; sourceTree = "<group>"; };
+		D47694582F71C5D2006C92F5 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
+		D476945A2F71C5E7006C92F5 /* NotificationPermissionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationPermissionView.swift; sourceTree = "<group>"; };
+		D4DA8A2E2F864C560063E3D3 /* CaffeineStatusCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaffeineStatusCard.swift; sourceTree = "<group>"; };
+		D4DA8A302F864C5E0063E3D3 /* ChartLegendItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChartLegendItem.swift; sourceTree = "<group>"; };
+		D4DA8AE52F8782B00063E3D3 /* NotificationFrequencyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationFrequencyTests.swift; sourceTree = "<group>"; };
+		D4DA8AF32F8787160063E3D3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		D4DA8AF82F878A630063E3D3 /* BrewClockAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BrewClockAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		D47E3E182F8CF96D007604CB /* Main tabs */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "Main tabs"; sourceTree = "<group>"; };
+		D4CB57CB2F8A6730007D06BA /* Onboarding */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Onboarding; sourceTree = "<group>"; };
+		D4DA8AF92F878A630063E3D3 /* BrewClockTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = BrewClockTests; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A1B2C3D4E5F60004000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D4DA8AF52F878A630063E3D3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A1B2C3D4E5F60005000001 = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F60005000002 /* BrewClockApp */,
+				D4DA8AF92F878A630063E3D3 /* BrewClockTests */,
+				A1B2C3D4E5F60005000006 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F60005000002 /* BrewClockApp */ = {
+			isa = PBXGroup;
+			children = (
+				D4DA8AF32F8787160063E3D3 /* Info.plist */,
+				D47692972F69B7D1006C92F5 /* BrewClock.entitlements */,
+				A1B2C3D4E5F60002000001 /* BrewClockApp.swift */,
+				A1B2C3D4E5F60002000002 /* ContentView.swift */,
+				A1B2C3D4E5F60005000003 /* Models */,
+				A1B2C3D4E5F60005000004 /* Views */,
+				A1B2C3D4E5F60005000005 /* Theme */,
+				A1B2C3D4E5F6000200000C /* Assets.xcassets */,
+				D47692992F69B926006C92F5 /* HealthKitManager.swift */,
+				D46E0D9B2FAB3BE400337266 /* ViewModels */,
+			);
+			path = BrewClockApp;
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F60005000003 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F60002000003 /* CaffeineModel.swift */,
+				A1B2C3D4E5F60002000004 /* AppSettings.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F60005000004 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				D47E3E182F8CF96D007604CB /* Main tabs */,
+				D4CB57CB2F8A6730007D06BA /* Onboarding */,
+				A1B2C3D4E5F60002000007 /* SettingsView.swift */,
+				A1B2C3D4E5F60002000008 /* WakeTimePromptView.swift */,
+				A1B2C3D4E5F60002000009 /* MorningChartView.swift */,
+				A1B2C3D4E5F6000200000A /* AfternoonChartView.swift */,
+				D476929B2F69BCFB006C92F5 /* HealthKitAuthorizationView.swift */,
+				D47694582F71C5D2006C92F5 /* NotificationManager.swift */,
+				D476945A2F71C5E7006C92F5 /* NotificationPermissionView.swift */,
+				D4239B242F7A967900CFD045 /* DataSourceInfoBox.swift */,
+				D4239B262F7A968100CFD045 /* TimePickerRow.swift */,
+				D4239B282F7A968600CFD045 /* GreetingIcon.swift */,
+				D4DA8A2E2F864C560063E3D3 /* CaffeineStatusCard.swift */,
+				D4DA8A302F864C5E0063E3D3 /* ChartLegendItem.swift */,
+				D4DA8AE52F8782B00063E3D3 /* NotificationFrequencyTests.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F60005000005 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6000200000B /* AppColors.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F60005000006 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F60003000001 /* BrewClock.app */,
+				D4DA8AF82F878A630063E3D3 /* BrewClockAppTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D46E0D9B2FAB3BE400337266 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				D46E0D9C2FAB3C3700337266 /* MorningTabViewModel.swift */,
+				D46E0D9E2FAB3C3700337266 /* AfternoonTabViewModel.swift */,
+				D46E0DA02FAB3C3800337266 /* SettingsViewModel.swift */,
+				D46E0DA22FAB3C3800337266 /* WakeTimePromptViewModel.swift */,
+				D46E0DA42FAB3C3900337266 /* ContentViewModel.swift */,
+				D46E0DA62FAB3C3A00337266 /* OnboardingViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A1B2C3D4E5F60006000001 /* BrewClock */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1B2C3D4E5F60008000003 /* Build configuration list for PBXNativeTarget "BrewClock" */;
+			buildPhases = (
+				A1B2C3D4E5F60007000001 /* Sources */,
+				A1B2C3D4E5F60004000001 /* Frameworks */,
+				A1B2C3D4E5F60007000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				D47E3E182F8CF96D007604CB /* Main tabs */,
+				D4CB57CB2F8A6730007D06BA /* Onboarding */,
+			);
+			name = BrewClock;
+			productName = CaffeineTimingApp;
+			productReference = A1B2C3D4E5F60003000001 /* BrewClock.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D4DA8AF72F878A630063E3D3 /* BrewClockAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D4DA8AFE2F878A630063E3D3 /* Build configuration list for PBXNativeTarget "BrewClockAppTests" */;
+			buildPhases = (
+				D4DA8AF42F878A630063E3D3 /* Sources */,
+				D4DA8AF52F878A630063E3D3 /* Frameworks */,
+				D4DA8AF62F878A630063E3D3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D4DA8AFD2F878A630063E3D3 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				D4DA8AF92F878A630063E3D3 /* BrewClockTests */,
+			);
+			name = BrewClockAppTests;
+			packageProductDependencies = (
+			);
+			productName = CaffeineTimingAppTests;
+			productReference = D4DA8AF82F878A630063E3D3 /* BrewClockAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A1B2C3D4E5F60009000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2640;
+				LastUpgradeCheck = 2620;
+				TargetAttributes = {
+					A1B2C3D4E5F60006000001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					D4DA8AF72F878A630063E3D3 = {
+						CreatedOnToolsVersion = 26.4;
+						TestTargetID = A1B2C3D4E5F60006000001;
+					};
+				};
+			};
+			buildConfigurationList = A1B2C3D4E5F60008000001 /* Build configuration list for PBXProject "BrewClock" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A1B2C3D4E5F60005000001;
+			productRefGroup = A1B2C3D4E5F60005000006 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A1B2C3D4E5F60006000001 /* BrewClock */,
+				D4DA8AF72F878A630063E3D3 /* BrewClockAppTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A1B2C3D4E5F60007000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D4E5F6000100000C /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D4DA8AF62F878A630063E3D3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A1B2C3D4E5F60007000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D4E5F60001000001 /* BrewClockApp.swift in Sources */,
+				D4239B292F7A968600CFD045 /* GreetingIcon.swift in Sources */,
+				D46E0D9D2FAB3C3700337266 /* MorningTabViewModel.swift in Sources */,
+				D476929C2F69BCFB006C92F5 /* HealthKitAuthorizationView.swift in Sources */,
+				D4239B252F7A967900CFD045 /* DataSourceInfoBox.swift in Sources */,
+				A1B2C3D4E5F60001000002 /* ContentView.swift in Sources */,
+				D476929A2F69B926006C92F5 /* HealthKitManager.swift in Sources */,
+				D46E0DA72FAB3C3A00337266 /* OnboardingViewModel.swift in Sources */,
+				D47694592F71C5D2006C92F5 /* NotificationManager.swift in Sources */,
+				D46E0DA12FAB3C3800337266 /* SettingsViewModel.swift in Sources */,
+				D476945B2F71C5E7006C92F5 /* NotificationPermissionView.swift in Sources */,
+				A1B2C3D4E5F60001000003 /* CaffeineModel.swift in Sources */,
+				A1B2C3D4E5F60001000004 /* AppSettings.swift in Sources */,
+				D4DA8A2F2F864C560063E3D3 /* CaffeineStatusCard.swift in Sources */,
+				D4239B272F7A968100CFD045 /* TimePickerRow.swift in Sources */,
+				A1B2C3D4E5F60001000007 /* SettingsView.swift in Sources */,
+				A1B2C3D4E5F60001000008 /* WakeTimePromptView.swift in Sources */,
+				D46E0D9F2FAB3C3700337266 /* AfternoonTabViewModel.swift in Sources */,
+				D4DA8A312F864C5E0063E3D3 /* ChartLegendItem.swift in Sources */,
+				A1B2C3D4E5F60001000009 /* MorningChartView.swift in Sources */,
+				D46E0DA52FAB3C3900337266 /* ContentViewModel.swift in Sources */,
+				D46E0DA32FAB3C3800337266 /* WakeTimePromptViewModel.swift in Sources */,
+				A1B2C3D4E5F6000100000A /* AfternoonChartView.swift in Sources */,
+				A1B2C3D4E5F6000100000B /* AppColors.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D4DA8AF42F878A630063E3D3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D4DA8B012F878AA10063E3D3 /* NotificationFrequencyTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D4DA8AFD2F878A630063E3D3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A1B2C3D4E5F60006000001 /* BrewClock */;
+			targetProxy = D4DA8AFC2F878A630063E3D3 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A1B2C3D4E5F6000A000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = W6PCDQ36JU;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A1B2C3D4E5F6000A000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = W6PCDQ36JU;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A1B2C3D4E5F6000A000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = BrewClockApp/BrewClock.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BrewClockApp/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Brew Clock";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_NSHealthClinicalHealthRecordsShareUsageDescription = "This app does not write any health data.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "BrewClock reads your sleep data from HealthKit to help you understand how your caffeine intake could affect your sleep quality.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "BrewClock does not write health data.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = Rob.BrewClock;
+				PRODUCT_NAME = BrewClock;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A1B2C3D4E5F6000A000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = BrewClockApp/BrewClock.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BrewClockApp/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Brew Clock";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_NSHealthClinicalHealthRecordsShareUsageDescription = "This app does not write any health data.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "BrewClock reads your sleep data from HealthKit to help you understand how your caffeine intake could affect your sleep quality.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "BrewClock does not write health data.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = Rob.BrewClock;
+				PRODUCT_NAME = BrewClock;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D4DA8AFF2F878A630063E3D3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = W6PCDQ36JU;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = Rob.CaffeineTimingAppTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CaffeineTimingApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CaffeineTimingApp";
+			};
+			name = Debug;
+		};
+		D4DA8B002F878A630063E3D3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = W6PCDQ36JU;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = Rob.CaffeineTimingAppTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CaffeineTimingApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CaffeineTimingApp";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A1B2C3D4E5F60008000001 /* Build configuration list for PBXProject "BrewClock" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D4E5F6000A000001 /* Debug */,
+				A1B2C3D4E5F6000A000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1B2C3D4E5F60008000003 /* Build configuration list for PBXNativeTarget "BrewClock" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D4E5F6000A000003 /* Debug */,
+				A1B2C3D4E5F6000A000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D4DA8AFE2F878A630063E3D3 /* Build configuration list for PBXNativeTarget "BrewClockAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D4DA8AFF2F878A630063E3D3 /* Debug */,
+				D4DA8B002F878A630063E3D3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A1B2C3D4E5F60009000001 /* Project object */;
+}
