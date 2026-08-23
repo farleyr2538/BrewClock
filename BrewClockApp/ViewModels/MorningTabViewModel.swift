@@ -53,9 +53,13 @@ final class MorningTabViewModel {
         now = Date()
     }
 
-    static func formatTime(_ date: Date) -> String {
+    private static let timeFormatter: DateFormatter = {
         let f = DateFormatter()
         f.dateFormat = "h:mm a"
-        return f.string(from: date)
+        return f
+    }()
+
+    static func formatTime(_ date: Date) -> String {
+        timeFormatter.string(from: date)
     }
 }

@@ -26,10 +26,11 @@ final class HealthKitManager: @unchecked Sendable {
         
         do {
             try await healthStore.requestAuthorization(toShare: [], read: typesToRead)
-            isAuthorized = true
+            await MainActor.run { isAuthorized = true }
         } catch {
-            authorizationError = error
-            throw error
+            let err = error
+            await MainActor.run { authorizationError = err }
+            throw err
         }
     }
     
@@ -89,6 +90,10 @@ final class HealthKitManager: @unchecked Sendable {
     
     /// Set up observer query to listen for sleep data changes
     private func setupObserverQuery() {
+        // Enabling background delivery is idempotent, but executing a second
+        // observer query would deliver duplicate updates — keep just one.
+        guard observerQuery == nil else { return }
+
         let sleepType = HKObjectType.categoryType(forIdentifier: .sleepAnalysis)!
         
         // Create observer query that fires when sleep data changes

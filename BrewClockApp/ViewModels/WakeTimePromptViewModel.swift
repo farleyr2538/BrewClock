@@ -106,9 +106,11 @@ final class WakeTimePromptViewModel {
             print("Failed to fetch HealthKit data: \(error.localizedDescription)")
             await MainActor.run {
                 dataSource = .manual
+                isLoadingHealthKit = false
             }
+            return
         }
 
-        isLoadingHealthKit = false
+        await MainActor.run { isLoadingHealthKit = false }
     }
 }

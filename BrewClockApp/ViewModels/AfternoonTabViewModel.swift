@@ -73,7 +73,11 @@ final class AfternoonTabViewModel {
             let m = Int((hoursUntilCutoff.truncatingRemainder(dividingBy: 1)) * 60)
             return "\(h)h \(m)m until your cutoff"
         }
-        return "\(Int(hoursUntilCutoff * 60))m until your cutoff"
+        let minutes = Int(hoursUntilCutoff * 60)
+        if minutes < 1 {
+            return "Less than a minute until your cutoff"
+        }
+        return "\(minutes)m until your cutoff"
     }
 
     var formattedBedtime: String {
@@ -154,10 +158,14 @@ final class AfternoonTabViewModel {
 
     // MARK: - Formatting
 
-    func formatTime(_ date: Date) -> String {
+    private static let timeFormatter: DateFormatter = {
         let f = DateFormatter()
         f.dateFormat = "h:mm a"
-        return f.string(from: date)
+        return f
+    }()
+
+    func formatTime(_ date: Date) -> String {
+        Self.timeFormatter.string(from: date)
     }
 
     func formatClearance(_ hours: Double) -> String {
