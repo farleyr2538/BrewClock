@@ -1,7 +1,7 @@
 {
   "images" : [
     {
-      "filename" : "icon-light-square.png",
+      "filename" : "hl03-light-padded.png",
       "idiom" : "universal",
       "platform" : "ios",
       "size" : "1024x1024"
@@ -13,7 +13,7 @@
           "value" : "dark"
         }
       ],
-      "filename" : "icon-dark-square.png",
+      "filename" : "hl01-dark-padded.png",
       "idiom" : "universal",
       "platform" : "ios",
       "size" : "1024x1024"

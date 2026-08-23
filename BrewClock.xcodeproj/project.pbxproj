@@ -20,6 +20,19 @@
 		D4239B252F7A967900CFD045 /* DataSourceInfoBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4239B242F7A967900CFD045 /* DataSourceInfoBox.swift */; };
 		D4239B272F7A968100CFD045 /* TimePickerRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4239B262F7A968100CFD045 /* TimePickerRow.swift */; };
 		D4239B292F7A968600CFD045 /* GreetingIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4239B282F7A968600CFD045 /* GreetingIcon.swift */; };
+		D45227193000E42F006D672B /* BrewClockWatchApp Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = D45226F93000E42E006D672B /* BrewClockWatchApp Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D45227293000E46A006D672B /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D4CA8EA32FE667E3006E54A4 /* WidgetKit.framework */; };
+		D452272A3000E46A006D672B /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D4CA8EA52FE667E3006E54A4 /* SwiftUI.framework */; };
+		D45227373000E46B006D672B /* BrewClockWatchWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D45227283000E46A006D672B /* BrewClockWatchWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D452274C3000EA94006D672B /* CaffeineModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000003 /* CaffeineModel.swift */; };
+		D452274D3000EA94006D672B /* CaffeineModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000003 /* CaffeineModel.swift */; };
+		D452274E3000EAB0006D672B /* AppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000200000B /* AppColors.swift */; };
+		D452274F3000EAB0006D672B /* AppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000200000B /* AppColors.swift */; };
+		D45227543000EB32006D672B /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4CA8E9B2FE666BA006E54A4 /* WidgetSnapshot.swift */; };
+		D45227553000EB32006D672B /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4CA8E9B2FE666BA006E54A4 /* WidgetSnapshot.swift */; };
+		D45227563000EB42006D672B /* WidgetSharedConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4CA8E992FE666B4006E54A4 /* WidgetSharedConstants.swift */; };
+		D45227573000EB42006D672B /* WidgetSharedConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4CA8E992FE666B4006E54A4 /* WidgetSharedConstants.swift */; };
+		D45227593000EBA0006D672B /* PhoneWatchSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = D45227583000EBA0006D672B /* PhoneWatchSync.swift */; };
 		D46E0D9D2FAB3C3700337266 /* MorningTabViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D46E0D9C2FAB3C3700337266 /* MorningTabViewModel.swift */; };
 		D46E0D9F2FAB3C3700337266 /* AfternoonTabViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D46E0D9E2FAB3C3700337266 /* AfternoonTabViewModel.swift */; };
 		D46E0DA12FAB3C3800337266 /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D46E0DA02FAB3C3800337266 /* SettingsViewModel.swift */; };
@@ -30,12 +43,56 @@
 		D476929C2F69BCFB006C92F5 /* HealthKitAuthorizationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D476929B2F69BCFB006C92F5 /* HealthKitAuthorizationView.swift */; };
 		D47694592F71C5D2006C92F5 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D47694582F71C5D2006C92F5 /* NotificationManager.swift */; };
 		D476945B2F71C5E7006C92F5 /* NotificationPermissionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D476945A2F71C5E7006C92F5 /* NotificationPermissionView.swift */; };
+		D4CA8E9A2FE666B4006E54A4 /* WidgetSharedConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4CA8E992FE666B4006E54A4 /* WidgetSharedConstants.swift */; };
+		D4CA8E9C2FE666BA006E54A4 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4CA8E9B2FE666BA006E54A4 /* WidgetSnapshot.swift */; };
+		D4CA8EA42FE667E3006E54A4 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D4CA8EA32FE667E3006E54A4 /* WidgetKit.framework */; };
+		D4CA8EA62FE667E3006E54A4 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D4CA8EA52FE667E3006E54A4 /* SwiftUI.framework */; };
+		D4CA8EB32FE667E3006E54A4 /* BrewClockWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D4CA8EA12FE667E3006E54A4 /* BrewClockWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D4CA8EC02FE6681D006E54A4 /* WidgetSharedConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4CA8E992FE666B4006E54A4 /* WidgetSharedConstants.swift */; };
+		D4CA8EC12FE66825006E54A4 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4CA8E9B2FE666BA006E54A4 /* WidgetSnapshot.swift */; };
+		D4CA8EC22FE66843006E54A4 /* CaffeineModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000003 /* CaffeineModel.swift */; };
+		D4CA8EC32FE66852006E54A4 /* AppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000200000B /* AppColors.swift */; };
 		D4DA8A2F2F864C560063E3D3 /* CaffeineStatusCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4DA8A2E2F864C560063E3D3 /* CaffeineStatusCard.swift */; };
 		D4DA8A312F864C5E0063E3D3 /* ChartLegendItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4DA8A302F864C5E0063E3D3 /* ChartLegendItem.swift */; };
 		D4DA8B012F878AA10063E3D3 /* NotificationFrequencyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4DA8AE52F8782B00063E3D3 /* NotificationFrequencyTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		D45227063000E42F006D672B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1B2C3D4E5F60009000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D45226F83000E42E006D672B;
+			remoteInfo = "BrewClockWatchApp Watch App";
+		};
+		D45227103000E42F006D672B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1B2C3D4E5F60009000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D45226F83000E42E006D672B;
+			remoteInfo = "BrewClockWatchApp Watch App";
+		};
+		D45227173000E42F006D672B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1B2C3D4E5F60009000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D45226F83000E42E006D672B;
+			remoteInfo = "BrewClockWatchApp Watch App";
+		};
+		D45227353000E46B006D672B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1B2C3D4E5F60009000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D45227273000E46A006D672B;
+			remoteInfo = BrewClockWatchWidgetExtension;
+		};
+		D4CA8EB12FE667E3006E54A4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1B2C3D4E5F60009000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D4CA8EA02FE667E3006E54A4;
+			remoteInfo = BrewClockWidgetExtension;
+		};
 		D4DA8AFC2F878A630063E3D3 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = A1B2C3D4E5F60009000001 /* Project object */;
@@ -44,6 +101,42 @@
 			remoteInfo = CaffeineTimingApp;
 		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		D452271D3000E42F006D672B /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				D45227193000E42F006D672B /* BrewClockWatchApp Watch App.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D452273C3000E46B006D672B /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				D45227373000E46B006D672B /* BrewClockWatchWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D4CA8EB82FE667E3006E54A4 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				D4CA8EB32FE667E3006E54A4 /* BrewClockWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		A1B2C3D4E5F60002000001 /* BrewClockApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewClockApp.swift; sourceTree = "<group>"; };
@@ -60,6 +153,12 @@
 		D4239B242F7A967900CFD045 /* DataSourceInfoBox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataSourceInfoBox.swift; sourceTree = "<group>"; };
 		D4239B262F7A968100CFD045 /* TimePickerRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimePickerRow.swift; sourceTree = "<group>"; };
 		D4239B282F7A968600CFD045 /* GreetingIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GreetingIcon.swift; sourceTree = "<group>"; };
+		D45226F93000E42E006D672B /* BrewClockWatchApp Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "BrewClockWatchApp Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		D45227053000E42F006D672B /* BrewClockWatchApp Watch AppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "BrewClockWatchApp Watch AppTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		D452270F3000E42F006D672B /* BrewClockWatchApp Watch AppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "BrewClockWatchApp Watch AppUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		D45227283000E46A006D672B /* BrewClockWatchWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = BrewClockWatchWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D45227583000EBA0006D672B /* PhoneWatchSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneWatchSync.swift; sourceTree = "<group>"; };
+		D452275B3000F3C5006D672B /* BrewClockWatchWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = BrewClockWatchWidgetExtension.entitlements; sourceTree = "<group>"; };
 		D46E0D9C2FAB3C3700337266 /* MorningTabViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MorningTabViewModel.swift; sourceTree = "<group>"; };
 		D46E0D9E2FAB3C3700337266 /* AfternoonTabViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AfternoonTabViewModel.swift; sourceTree = "<group>"; };
 		D46E0DA02FAB3C3800337266 /* SettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewModel.swift; sourceTree = "<group>"; };
@@ -71,6 +170,11 @@
 		D476929B2F69BCFB006C92F5 /* HealthKitAuthorizationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitAuthorizationView.swift; sourceTree = "<group>"; };
 		D47694582F71C5D2006C92F5 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
 		D476945A2F71C5E7006C92F5 /* NotificationPermissionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationPermissionView.swift; sourceTree = "<group>"; };
+		D4CA8E992FE666B4006E54A4 /* WidgetSharedConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSharedConstants.swift; sourceTree = "<group>"; };
+		D4CA8E9B2FE666BA006E54A4 /* WidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
+		D4CA8EA12FE667E3006E54A4 /* BrewClockWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = BrewClockWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D4CA8EA32FE667E3006E54A4 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		D4CA8EA52FE667E3006E54A4 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		D4DA8A2E2F864C560063E3D3 /* CaffeineStatusCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaffeineStatusCard.swift; sourceTree = "<group>"; };
 		D4DA8A302F864C5E0063E3D3 /* ChartLegendItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChartLegendItem.swift; sourceTree = "<group>"; };
 		D4DA8AE52F8782B00063E3D3 /* NotificationFrequencyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationFrequencyTests.swift; sourceTree = "<group>"; };
@@ -78,8 +182,44 @@
 		D4DA8AF82F878A630063E3D3 /* BrewClockAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BrewClockAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		D45227383000E46B006D672B /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = D45227273000E46A006D672B /* BrewClockWatchWidgetExtension */;
+		};
+		D45227513000EAD5006D672B /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				MorningTimelineProvider.swift,
+			);
+			target = D45227273000E46A006D672B /* BrewClockWatchWidgetExtension */;
+		};
+		D45227533000EAFB006D672B /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				MorningMiniChart.swift,
+			);
+			target = D45226F83000E42E006D672B /* BrewClockWatchApp Watch App */;
+		};
+		D4CA8EB42FE667E3006E54A4 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = D4CA8EA02FE667E3006E54A4 /* BrewClockWidgetExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		D45226FA3000E42E006D672B /* BrewClockWatchApp Watch App */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "BrewClockWatchApp Watch App"; sourceTree = "<group>"; };
+		D45227083000E42F006D672B /* BrewClockWatchApp Watch AppTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "BrewClockWatchApp Watch AppTests"; sourceTree = "<group>"; };
+		D45227123000E42F006D672B /* BrewClockWatchApp Watch AppUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "BrewClockWatchApp Watch AppUITests"; sourceTree = "<group>"; };
+		D452272B3000E46A006D672B /* BrewClockWatchWidget */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (D45227533000EAFB006D672B /* PBXFileSystemSynchronizedBuildFileExceptionSet */, D45227383000E46B006D672B /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = BrewClockWatchWidget; sourceTree = "<group>"; };
 		D47E3E182F8CF96D007604CB /* Main tabs */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "Main tabs"; sourceTree = "<group>"; };
+		D4CA8EA72FE667E3006E54A4 /* BrewClockWidget */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (D4CA8EB42FE667E3006E54A4 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, D45227513000EAD5006D672B /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = BrewClockWidget; sourceTree = "<group>"; };
 		D4CB57CB2F8A6730007D06BA /* Onboarding */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Onboarding; sourceTree = "<group>"; };
 		D4DA8AF92F878A630063E3D3 /* BrewClockTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = BrewClockTests; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -89,6 +229,45 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D45226F63000E42E006D672B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D45227023000E42F006D672B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D452270C3000E42F006D672B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D45227253000E46A006D672B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D452272A3000E46A006D672B /* SwiftUI.framework in Frameworks */,
+				D45227293000E46A006D672B /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D4CA8E9E2FE667E3006E54A4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D4CA8EA62FE667E3006E54A4 /* SwiftUI.framework in Frameworks */,
+				D4CA8EA42FE667E3006E54A4 /* WidgetKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -105,8 +284,16 @@
 		A1B2C3D4E5F60005000001 = {
 			isa = PBXGroup;
 			children = (
+				D452275B3000F3C5006D672B /* BrewClockWatchWidgetExtension.entitlements */,
+				D45227583000EBA0006D672B /* PhoneWatchSync.swift */,
 				A1B2C3D4E5F60005000002 /* BrewClockApp */,
 				D4DA8AF92F878A630063E3D3 /* BrewClockTests */,
+				D4CA8EA72FE667E3006E54A4 /* BrewClockWidget */,
+				D45226FA3000E42E006D672B /* BrewClockWatchApp Watch App */,
+				D45227083000E42F006D672B /* BrewClockWatchApp Watch AppTests */,
+				D45227123000E42F006D672B /* BrewClockWatchApp Watch AppUITests */,
+				D452272B3000E46A006D672B /* BrewClockWatchWidget */,
+				D4CA8EA22FE667E3006E54A4 /* Frameworks */,
 				A1B2C3D4E5F60005000006 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -124,6 +311,7 @@
 				A1B2C3D4E5F6000200000C /* Assets.xcassets */,
 				D47692992F69B926006C92F5 /* HealthKitManager.swift */,
 				D46E0D9B2FAB3BE400337266 /* ViewModels */,
+				D4CA8E982FE666AB006E54A4 /* Shared */,
 			);
 			path = BrewClockApp;
 			sourceTree = "<group>";
@@ -172,6 +360,11 @@
 			children = (
 				A1B2C3D4E5F60003000001 /* BrewClock.app */,
 				D4DA8AF82F878A630063E3D3 /* BrewClockAppTests.xctest */,
+				D4CA8EA12FE667E3006E54A4 /* BrewClockWidgetExtension.appex */,
+				D45226F93000E42E006D672B /* BrewClockWatchApp Watch App.app */,
+				D45227053000E42F006D672B /* BrewClockWatchApp Watch AppTests.xctest */,
+				D452270F3000E42F006D672B /* BrewClockWatchApp Watch AppUITests.xctest */,
+				D45227283000E46A006D672B /* BrewClockWatchWidgetExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -189,6 +382,24 @@
 			path = ViewModels;
 			sourceTree = "<group>";
 		};
+		D4CA8E982FE666AB006E54A4 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				D4CA8E992FE666B4006E54A4 /* WidgetSharedConstants.swift */,
+				D4CA8E9B2FE666BA006E54A4 /* WidgetSnapshot.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		D4CA8EA22FE667E3006E54A4 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				D4CA8EA32FE667E3006E54A4 /* WidgetKit.framework */,
+				D4CA8EA52FE667E3006E54A4 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -199,10 +410,14 @@
 				A1B2C3D4E5F60007000001 /* Sources */,
 				A1B2C3D4E5F60004000001 /* Frameworks */,
 				A1B2C3D4E5F60007000002 /* Resources */,
+				D4CA8EB82FE667E3006E54A4 /* Embed Foundation Extensions */,
+				D452271D3000E42F006D672B /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				D4CA8EB22FE667E3006E54A4 /* PBXTargetDependency */,
+				D45227183000E42F006D672B /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				D47E3E182F8CF96D007604CB /* Main tabs */,
@@ -212,6 +427,120 @@
 			productName = CaffeineTimingApp;
 			productReference = A1B2C3D4E5F60003000001 /* BrewClock.app */;
 			productType = "com.apple.product-type.application";
+		};
+		D45226F83000E42E006D672B /* BrewClockWatchApp Watch App */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D452271A3000E42F006D672B /* Build configuration list for PBXNativeTarget "BrewClockWatchApp Watch App" */;
+			buildPhases = (
+				D45226F53000E42E006D672B /* Sources */,
+				D45226F63000E42E006D672B /* Frameworks */,
+				D45226F73000E42E006D672B /* Resources */,
+				D452273C3000E46B006D672B /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D45227363000E46B006D672B /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				D45226FA3000E42E006D672B /* BrewClockWatchApp Watch App */,
+			);
+			name = "BrewClockWatchApp Watch App";
+			packageProductDependencies = (
+			);
+			productName = "BrewClockWatchApp Watch App";
+			productReference = D45226F93000E42E006D672B /* BrewClockWatchApp Watch App.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D45227043000E42F006D672B /* BrewClockWatchApp Watch AppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D452271E3000E42F006D672B /* Build configuration list for PBXNativeTarget "BrewClockWatchApp Watch AppTests" */;
+			buildPhases = (
+				D45227013000E42F006D672B /* Sources */,
+				D45227023000E42F006D672B /* Frameworks */,
+				D45227033000E42F006D672B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D45227073000E42F006D672B /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				D45227083000E42F006D672B /* BrewClockWatchApp Watch AppTests */,
+			);
+			name = "BrewClockWatchApp Watch AppTests";
+			packageProductDependencies = (
+			);
+			productName = "BrewClockWatchApp Watch AppTests";
+			productReference = D45227053000E42F006D672B /* BrewClockWatchApp Watch AppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		D452270E3000E42F006D672B /* BrewClockWatchApp Watch AppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D45227213000E42F006D672B /* Build configuration list for PBXNativeTarget "BrewClockWatchApp Watch AppUITests" */;
+			buildPhases = (
+				D452270B3000E42F006D672B /* Sources */,
+				D452270C3000E42F006D672B /* Frameworks */,
+				D452270D3000E42F006D672B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D45227113000E42F006D672B /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				D45227123000E42F006D672B /* BrewClockWatchApp Watch AppUITests */,
+			);
+			name = "BrewClockWatchApp Watch AppUITests";
+			packageProductDependencies = (
+			);
+			productName = "BrewClockWatchApp Watch AppUITests";
+			productReference = D452270F3000E42F006D672B /* BrewClockWatchApp Watch AppUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		D45227273000E46A006D672B /* BrewClockWatchWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D45227393000E46B006D672B /* Build configuration list for PBXNativeTarget "BrewClockWatchWidgetExtension" */;
+			buildPhases = (
+				D45227243000E46A006D672B /* Sources */,
+				D45227253000E46A006D672B /* Frameworks */,
+				D45227263000E46A006D672B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				D452272B3000E46A006D672B /* BrewClockWatchWidget */,
+			);
+			name = BrewClockWatchWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = BrewClockWatchWidgetExtension;
+			productReference = D45227283000E46A006D672B /* BrewClockWatchWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		D4CA8EA02FE667E3006E54A4 /* BrewClockWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D4CA8EB52FE667E3006E54A4 /* Build configuration list for PBXNativeTarget "BrewClockWidgetExtension" */;
+			buildPhases = (
+				D4CA8E9D2FE667E3006E54A4 /* Sources */,
+				D4CA8E9E2FE667E3006E54A4 /* Frameworks */,
+				D4CA8E9F2FE667E3006E54A4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				D4CA8EA72FE667E3006E54A4 /* BrewClockWidget */,
+			);
+			name = BrewClockWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = BrewClockWidgetExtension;
+			productReference = D4CA8EA12FE667E3006E54A4 /* BrewClockWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 		D4DA8AF72F878A630063E3D3 /* BrewClockAppTests */ = {
 			isa = PBXNativeTarget;
@@ -243,11 +572,28 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2640;
+				LastSwiftUpdateCheck = 2660;
 				LastUpgradeCheck = 2620;
 				TargetAttributes = {
 					A1B2C3D4E5F60006000001 = {
 						CreatedOnToolsVersion = 15.0;
+					};
+					D45226F83000E42E006D672B = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					D45227043000E42F006D672B = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = D45226F83000E42E006D672B;
+					};
+					D452270E3000E42F006D672B = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = D45226F83000E42E006D672B;
+					};
+					D45227273000E46A006D672B = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					D4CA8EA02FE667E3006E54A4 = {
+						CreatedOnToolsVersion = 26.5;
 					};
 					D4DA8AF72F878A630063E3D3 = {
 						CreatedOnToolsVersion = 26.4;
@@ -270,6 +616,11 @@
 			targets = (
 				A1B2C3D4E5F60006000001 /* BrewClock */,
 				D4DA8AF72F878A630063E3D3 /* BrewClockAppTests */,
+				D4CA8EA02FE667E3006E54A4 /* BrewClockWidgetExtension */,
+				D45226F83000E42E006D672B /* BrewClockWatchApp Watch App */,
+				D45227043000E42F006D672B /* BrewClockWatchApp Watch AppTests */,
+				D452270E3000E42F006D672B /* BrewClockWatchApp Watch AppUITests */,
+				D45227273000E46A006D672B /* BrewClockWatchWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -280,6 +631,41 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1B2C3D4E5F6000100000C /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D45226F73000E42E006D672B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D45227033000E42F006D672B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D452270D3000E42F006D672B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D45227263000E46A006D672B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D4CA8E9F2FE667E3006E54A4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -311,16 +697,66 @@
 				A1B2C3D4E5F60001000003 /* CaffeineModel.swift in Sources */,
 				A1B2C3D4E5F60001000004 /* AppSettings.swift in Sources */,
 				D4DA8A2F2F864C560063E3D3 /* CaffeineStatusCard.swift in Sources */,
+				D4CA8E9A2FE666B4006E54A4 /* WidgetSharedConstants.swift in Sources */,
 				D4239B272F7A968100CFD045 /* TimePickerRow.swift in Sources */,
 				A1B2C3D4E5F60001000007 /* SettingsView.swift in Sources */,
 				A1B2C3D4E5F60001000008 /* WakeTimePromptView.swift in Sources */,
 				D46E0D9F2FAB3C3700337266 /* AfternoonTabViewModel.swift in Sources */,
+				D45227593000EBA0006D672B /* PhoneWatchSync.swift in Sources */,
 				D4DA8A312F864C5E0063E3D3 /* ChartLegendItem.swift in Sources */,
 				A1B2C3D4E5F60001000009 /* MorningChartView.swift in Sources */,
+				D4CA8E9C2FE666BA006E54A4 /* WidgetSnapshot.swift in Sources */,
 				D46E0DA52FAB3C3900337266 /* ContentViewModel.swift in Sources */,
 				D46E0DA32FAB3C3800337266 /* WakeTimePromptViewModel.swift in Sources */,
 				A1B2C3D4E5F6000100000A /* AfternoonChartView.swift in Sources */,
 				A1B2C3D4E5F6000100000B /* AppColors.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D45226F53000E42E006D672B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D452274C3000EA94006D672B /* CaffeineModel.swift in Sources */,
+				D452274E3000EAB0006D672B /* AppColors.swift in Sources */,
+				D45227543000EB32006D672B /* WidgetSnapshot.swift in Sources */,
+				D45227563000EB42006D672B /* WidgetSharedConstants.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D45227013000E42F006D672B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D452270B3000E42F006D672B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D45227243000E46A006D672B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D452274D3000EA94006D672B /* CaffeineModel.swift in Sources */,
+				D45227553000EB32006D672B /* WidgetSnapshot.swift in Sources */,
+				D45227573000EB42006D672B /* WidgetSharedConstants.swift in Sources */,
+				D452274F3000EAB0006D672B /* AppColors.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D4CA8E9D2FE667E3006E54A4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D4CA8EC02FE6681D006E54A4 /* WidgetSharedConstants.swift in Sources */,
+				D4CA8EC32FE66852006E54A4 /* AppColors.swift in Sources */,
+				D4CA8EC12FE66825006E54A4 /* WidgetSnapshot.swift in Sources */,
+				D4CA8EC22FE66843006E54A4 /* CaffeineModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -335,6 +771,31 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		D45227073000E42F006D672B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D45226F83000E42E006D672B /* BrewClockWatchApp Watch App */;
+			targetProxy = D45227063000E42F006D672B /* PBXContainerItemProxy */;
+		};
+		D45227113000E42F006D672B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D45226F83000E42E006D672B /* BrewClockWatchApp Watch App */;
+			targetProxy = D45227103000E42F006D672B /* PBXContainerItemProxy */;
+		};
+		D45227183000E42F006D672B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D45226F83000E42E006D672B /* BrewClockWatchApp Watch App */;
+			targetProxy = D45227173000E42F006D672B /* PBXContainerItemProxy */;
+		};
+		D45227363000E46B006D672B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D45227273000E46A006D672B /* BrewClockWatchWidgetExtension */;
+			targetProxy = D45227353000E46B006D672B /* PBXContainerItemProxy */;
+		};
+		D4CA8EB22FE667E3006E54A4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D4CA8EA02FE667E3006E54A4 /* BrewClockWidgetExtension */;
+			targetProxy = D4CA8EB12FE667E3006E54A4 /* PBXContainerItemProxy */;
+		};
 		D4DA8AFD2F878A630063E3D3 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = A1B2C3D4E5F60006000001 /* BrewClock */;
@@ -477,6 +938,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = BrewClockApp/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Brew Clock";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_NSHealthClinicalHealthRecordsShareUsageDescription = "This app does not write any health data.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "BrewClock reads your sleep data from HealthKit to help you understand how your caffeine intake could affect your sleep quality.";
@@ -490,7 +952,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1.3;
 				PRODUCT_BUNDLE_IDENTIFIER = Rob.BrewClock;
 				PRODUCT_NAME = BrewClock;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -510,6 +972,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = BrewClockApp/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Brew Clock";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_NSHealthClinicalHealthRecordsShareUsageDescription = "This app does not write any health data.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "BrewClock reads your sleep data from HealthKit to help you understand how your caffeine intake could affect your sleep quality.";
@@ -523,10 +986,294 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1.3;
 				PRODUCT_BUNDLE_IDENTIFIER = Rob.BrewClock;
 				PRODUCT_NAME = BrewClock;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D452271B3000E42F006D672B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "BrewClockWatchApp Watch App/BrewClockWatchApp Watch App.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Brew Clock";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = Rob.BrewClock;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.1.3;
+				PRODUCT_BUNDLE_IDENTIFIER = Rob.BrewClock.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Debug;
+		};
+		D452271C3000E42F006D672B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "BrewClockWatchApp Watch App/BrewClockWatchApp Watch App.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Brew Clock";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = Rob.BrewClock;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.1.3;
+				PRODUCT_BUNDLE_IDENTIFIER = Rob.BrewClock.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Release;
+		};
+		D452271F3000E42F006D672B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = W6PCDQ36JU;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "Rob.BrewClockWatchApp-Watch-AppTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BrewClockWatchApp Watch App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BrewClockWatchApp Watch App";
+				WATCHOS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Debug;
+		};
+		D45227203000E42F006D672B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = W6PCDQ36JU;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "Rob.BrewClockWatchApp-Watch-AppTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BrewClockWatchApp Watch App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BrewClockWatchApp Watch App";
+				WATCHOS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Release;
+		};
+		D45227223000E42F006D672B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = W6PCDQ36JU;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "Rob.BrewClockWatchApp-Watch-AppUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = "BrewClockWatchApp Watch App";
+				WATCHOS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Debug;
+		};
+		D45227233000E42F006D672B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = W6PCDQ36JU;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "Rob.BrewClockWatchApp-Watch-AppUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = "BrewClockWatchApp Watch App";
+				WATCHOS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Release;
+		};
+		D452273A3000E46B006D672B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = BrewClockWatchWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BrewClockWatchWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = BrewClockWatchWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1.3;
+				PRODUCT_BUNDLE_IDENTIFIER = Rob.BrewClock.watchkitapp.BrewClockWatchWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Debug;
+		};
+		D452273B3000E46B006D672B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = BrewClockWatchWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BrewClockWatchWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = BrewClockWatchWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1.3;
+				PRODUCT_BUNDLE_IDENTIFIER = Rob.BrewClock.watchkitapp.BrewClockWatchWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Release;
+		};
+		D4CA8EB62FE667E3006E54A4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = BrewClockWidget/BrewClockWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BrewClockWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = BrewClockWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1.3;
+				PRODUCT_BUNDLE_IDENTIFIER = Rob.BrewClock.BrewClockWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D4CA8EB72FE667E3006E54A4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = BrewClockWidget/BrewClockWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BrewClockWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = BrewClockWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1.3;
+				PRODUCT_BUNDLE_IDENTIFIER = Rob.BrewClock.BrewClockWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -593,6 +1340,51 @@
 			buildConfigurations = (
 				A1B2C3D4E5F6000A000003 /* Debug */,
 				A1B2C3D4E5F6000A000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D452271A3000E42F006D672B /* Build configuration list for PBXNativeTarget "BrewClockWatchApp Watch App" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D452271B3000E42F006D672B /* Debug */,
+				D452271C3000E42F006D672B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D452271E3000E42F006D672B /* Build configuration list for PBXNativeTarget "BrewClockWatchApp Watch AppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D452271F3000E42F006D672B /* Debug */,
+				D45227203000E42F006D672B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D45227213000E42F006D672B /* Build configuration list for PBXNativeTarget "BrewClockWatchApp Watch AppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D45227223000E42F006D672B /* Debug */,
+				D45227233000E42F006D672B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D45227393000E46B006D672B /* Build configuration list for PBXNativeTarget "BrewClockWatchWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D452273A3000E46B006D672B /* Debug */,
+				D452273B3000E46B006D672B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D4CA8EB52FE667E3006E54A4 /* Build configuration list for PBXNativeTarget "BrewClockWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D4CA8EB62FE667E3006E54A4 /* Debug */,
+				D4CA8EB72FE667E3006E54A4 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
