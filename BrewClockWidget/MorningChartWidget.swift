@@ -33,6 +33,12 @@ struct MorningChartWidgetView: View {
         entry.caffeineTime.timeIntervalSince(entry.wakeTime) / 60
     }
 
+    // Matches MorningTabViewModel.shouldShowMorningGraph: after 6 hours the
+    // curve is no longer meaningful, so show the "window passed" icon instead.
+    private var isWindowPassed: Bool {
+        minutesSinceWake >= 6 * 60
+    }
+
     private var minMinutes: Double { min(0, minutesSinceWake - 10) }
     private var maxMinutes: Double { max(180, minutesSinceWake + 10) }
 
@@ -70,6 +76,41 @@ struct MorningChartWidgetView: View {
     }
 
     var body: some View {
+        if !entry.isWakeTimeForToday {
+            MorningWaitingView()
+        } else if isWindowPassed {
+            windowPassedView
+        } else {
+            chartView
+        }
+    }
+
+    // Miniature version of the "Cortisol window passed" state from MorningTab.
+    private var windowPassedView: some View {
+        VStack(spacing: 8) {
+            ZStack {
+                Circle()
+                    .fill(Color.appCoffeeGreen.opacity(0.15))
+                    .frame(width: 60, height: 60)
+
+                Circle()
+                    .fill(Color.appCoffeeGreen)
+                    .frame(width: 45, height: 45)
+
+                Image(systemName: "checkmark")
+                    .font(.system(size: 24, weight: .bold))
+                    .foregroundStyle(.white)
+            }
+
+            Text("Drink coffee freely")
+                .font(.system(size: 11, weight: .medium))
+                .foregroundStyle(Color.appTextSecondary)
+                .lineLimit(1)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private var chartView: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 4) {
                 Circle()
@@ -153,4 +194,13 @@ struct MorningChartWidgetView: View {
     MorningChartWidget()
 } timeline: {
     MorningTimelineProvider.sampleEntry(at: Date())
+}
+
+#Preview("Window Passed", as: .systemSmall) {
+    MorningChartWidget()
+} timeline: {
+    let now = Date()
+    let wake = Calendar.current.date(byAdding: .hour, value: -7, to: now) ?? now
+    let caffeine = Calendar.current.date(byAdding: .minute, value: 90, to: wake) ?? now
+    MorningEntry(date: now, wakeTime: wake, caffeineTime: caffeine, isWakeTimeForToday: true)
 }

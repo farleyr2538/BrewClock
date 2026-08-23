@@ -40,6 +40,11 @@ extension Color {
 // Helper to create adaptive colors
 extension Color {
     init(light: Color, dark: Color) {
+        #if os(watchOS)
+        // watchOS has no dynamic trait-based colors and always renders on a
+        // dark background, so use the dark variant directly.
+        self = dark
+        #else
         self.init(UIColor { traitCollection in
             switch traitCollection.userInterfaceStyle {
             case .light:
@@ -52,6 +57,7 @@ extension Color {
                 return UIColor(light)
             }
         })
+        #endif
     }
 }
 

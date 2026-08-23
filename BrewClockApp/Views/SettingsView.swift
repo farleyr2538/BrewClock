@@ -20,7 +20,14 @@ struct SettingsView: View {
                         title: "Wake-Up Time",
                         description: "Set the time you woke up today. This determines your cortisol curve and caffeine window."
                     ) {
-                        datePickerCard(date: viewModel.wakeTimeBinding)
+                        VStack(spacing: 10) {
+                            datePickerCard(date: viewModel.wakeTimeBinding)
+                            if viewModel.canRestoreHealthKitWakeTime {
+                                healthKitRestoreButton(label: "Restore wake time from Apple Health") {
+                                    viewModel.restoreHealthKitWakeTime()
+                                }
+                            }
+                        }
                     }
 
                     // Bedtime
@@ -30,7 +37,14 @@ struct SettingsView: View {
                         title: "Bedtime",
                         description: "When do you want to go to sleep? This is used to calculate your caffeine cutoff time."
                     ) {
-                        datePickerCard(date: viewModel.bedtimeBinding)
+                        VStack(spacing: 10) {
+                            datePickerCard(date: viewModel.bedtimeBinding)
+                            if viewModel.canRestoreHealthKitBedtime {
+                                healthKitRestoreButton(label: "Restore bedtime from Apple Health") {
+                                    viewModel.restoreHealthKitBedtime()
+                                }
+                            }
+                        }
                     }
 
                     // HealthKit Integration
@@ -238,7 +252,7 @@ struct SettingsView: View {
                         icon: "cup.and.saucer.fill",
                         iconColor: .appCoffeeBrown,
                         title: "Morning Caffeine Delay",
-                        description: "How long after waking should you wait before having caffeine? Andrew Huberman recommends 90\u{2013}120 minutes."
+                        description: "How long after waking should you wait before having caffeine?"
                     ) {
                         HStack(spacing: 12) {
                             ForEach([60, 90, 120], id: \.self) { option in
@@ -333,6 +347,29 @@ struct SettingsView: View {
 
             content()
         }
+    }
+
+    @ViewBuilder
+    private func healthKitRestoreButton(label: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 6) {
+                Image(systemName: "heart.fill")
+                    .font(.system(size: 12))
+                    .foregroundStyle(.pink)
+                Text(label)
+                    .font(.system(size: 14, weight: .medium))
+                    .foregroundStyle(.pink)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 10)
+            .background(Color.pink.opacity(0.08))
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .overlay(
+                RoundedRectangle(cornerRadius: 12)
+                    .stroke(Color.pink.opacity(0.2), lineWidth: 1)
+            )
+        }
+        .buttonStyle(.plain)
     }
 
     @ViewBuilder

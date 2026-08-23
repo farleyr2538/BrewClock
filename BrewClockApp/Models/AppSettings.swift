@@ -1,5 +1,6 @@
 import SwiftUI
 import Foundation
+import WidgetKit
 
 /// Notification frequency mode
 enum NotificationFrequency: String, CaseIterable, Identifiable {
@@ -44,8 +45,15 @@ final class AppSettings {
     // HealthKit integration
     var healthKitManager = HealthKitManager()
     var useHealthKitData: Bool {
-        didSet { 
+        didSet {
             defaults.set(useHealthKitData, forKey: "useHealthKitData")
+            Task {
+                if useHealthKitData {
+                    await activateHealthKitBackgroundDelivery()
+                } else {
+                    try? await healthKitManager.disableBackgroundDelivery()
+                }
+            }
         }
     }
     
@@ -79,12 +87,14 @@ final class AppSettings {
     var wakeHour: Int {
         didSet { 
             defaults.set(wakeHour, forKey: "wakeHour")
+            publishWidgetSnapshot()
             Task { await scheduleNotifications() }
         }
     }
     var wakeMinute: Int {
         didSet { 
             defaults.set(wakeMinute, forKey: "wakeMinute")
+            publishWidgetSnapshot()
             Task { await scheduleNotifications() }
         }
     }
@@ -117,9 +127,32 @@ final class AppSettings {
             defaults.set(manualOverrideDate, forKey: "manualOverrideDate")
         }
     }
+
+    // Last values received from HealthKit, cached so the user can restore
+    // them after making a manual change in Settings.
+    var hasStoredHealthKitWakeTime: Bool {
+        didSet { defaults.set(hasStoredHealthKitWakeTime, forKey: "hasStoredHealthKitWakeTime") }
+    }
+    var healthKitWakeHour: Int {
+        didSet { defaults.set(healthKitWakeHour, forKey: "healthKitWakeHour") }
+    }
+    var healthKitWakeMinute: Int {
+        didSet { defaults.set(healthKitWakeMinute, forKey: "healthKitWakeMinute") }
+    }
+    var hasStoredHealthKitBedtime: Bool {
+        didSet { defaults.set(hasStoredHealthKitBedtime, forKey: "hasStoredHealthKitBedtime") }
+    }
+    var healthKitBedtimeHour: Int {
+        didSet { defaults.set(healthKitBedtimeHour, forKey: "healthKitBedtimeHour") }
+    }
+    var healthKitBedtimeMinute: Int {
+        didSet { defaults.set(healthKitBedtimeMinute, forKey: "healthKitBedtimeMinute") }
+    }
+
     var caffeineDelay: Int {
         didSet { 
             defaults.set(caffeineDelay, forKey: "caffeineDelay")
+            publishWidgetSnapshot()
             Task { await scheduleNotifications() }
         }
     }
@@ -134,6 +167,12 @@ final class AppSettings {
     }
     var lastDailyWakeDate: String {
         didSet { defaults.set(lastDailyWakeDate, forKey: "lastDailyWakeDate") }
+    }
+
+    // The day ("yyyy-MM-dd") HealthKit last reported an actual wake time for.
+    // Used to decide whether the widget has real data for today.
+    var healthKitWakeConfirmedDate: String {
+        didSet { defaults.set(healthKitWakeConfirmedDate, forKey: "healthKitWakeConfirmedDate") }
     }
     
     var hasSeenHealthKitPrompt: Bool {
@@ -174,6 +213,7 @@ final class AppSettings {
         self.caffeineClearanceHours = d.object(forKey: "caffeineClearanceHours") as? Double ?? 6.0
         self.caffeineMg = d.object(forKey: "caffeineMg") as? Int ?? 95
         self.lastDailyWakeDate = d.string(forKey: "lastDailyWakeDate") ?? ""
+        self.healthKitWakeConfirmedDate = d.string(forKey: "healthKitWakeConfirmedDate") ?? ""
         self.useHealthKitData = d.bool(forKey: "useHealthKitData")
         self.hasSeenHealthKitPrompt = d.bool(forKey: "hasSeenHealthKitPrompt")
         self.hasSeenNotificationPrompt = d.bool(forKey: "hasSeenNotificationPrompt")
@@ -181,6 +221,12 @@ final class AppSettings {
         self.hasManualBedtimeOverride = d.bool(forKey: "hasManualBedtimeOverride")
         self.hasManualWakeTimeOverride = d.bool(forKey: "hasManualWakeTimeOverride")
         self.manualOverrideDate = d.string(forKey: "manualOverrideDate") ?? ""
+        self.hasStoredHealthKitWakeTime = d.bool(forKey: "hasStoredHealthKitWakeTime")
+        self.healthKitWakeHour = d.object(forKey: "healthKitWakeHour") as? Int ?? 7
+        self.healthKitWakeMinute = d.object(forKey: "healthKitWakeMinute") as? Int ?? 0
+        self.hasStoredHealthKitBedtime = d.bool(forKey: "hasStoredHealthKitBedtime")
+        self.healthKitBedtimeHour = d.object(forKey: "healthKitBedtimeHour") as? Int ?? 22
+        self.healthKitBedtimeMinute = d.object(forKey: "healthKitBedtimeMinute") as? Int ?? 30
         
         // Load notification toggles first (before frequency)
         let notifyFirst = d.bool(forKey: "notifyFirstCoffee")
@@ -205,6 +251,59 @@ final class AppSettings {
         healthKitManager.onSleepDataUpdated = { [weak self] in
             await self?.handleHealthKitBackgroundUpdate()
         }
+
+        // Re-register for HealthKit background delivery on every launch. This
+        // must happen promptly, because iOS may have launched us in the
+        // background specifically to deliver a sleep data update — the observer
+        // query has to exist for that delivery to reach us.
+        if useHealthKitData {
+            Task { [weak self] in
+                await self?.activateHealthKitBackgroundDelivery()
+            }
+        }
+
+        // Make sure the widget has the latest times the first time it renders.
+        publishWidgetSnapshot()
+    }
+
+    /// Enables HealthKit background delivery so iOS wakes the app when new
+    /// sleep data arrives (e.g. the watch syncing after the user wakes up),
+    /// letting us refresh the widget without the user opening the app.
+    func activateHealthKitBackgroundDelivery() async {
+        guard useHealthKitData else { return }
+        do {
+            // No-op if authorization was already determined; won't re-prompt.
+            if !healthKitManager.isAuthorized {
+                try await healthKitManager.requestAuthorization()
+            }
+            try await healthKitManager.enableBackgroundDelivery()
+        } catch {
+            print("HealthKit background delivery setup failed: \(error.localizedDescription)")
+        }
+    }
+
+    /// Whether we have a wake time that is genuinely today's, rather than a
+    /// leftover from a previous day: the user confirmed the daily prompt,
+    /// manually set a wake time today, or HealthKit reported today's wake.
+    var isWakeTimeConfirmedForToday: Bool {
+        let today = todayString
+        return lastDailyWakeDate == today
+            || (hasManualWakeTimeOverride && manualOverrideDate == today)
+            || healthKitWakeConfirmedDate == today
+    }
+
+    /// Writes the current wake/caffeine times to the App Group so the widget
+    /// can read them, asks WidgetKit to reload all timelines, and mirrors the
+    /// snapshot to the paired Apple Watch.
+    func publishWidgetSnapshot() {
+        let snapshot = WidgetSnapshot(
+            wakeTime: wakeTimeDate,
+            caffeineTime: caffeineTimeDate,
+            confirmedDay: isWakeTimeConfirmedForToday ? todayString : ""
+        )
+        snapshot.save()
+        WidgetCenter.shared.reloadAllTimelines()
+        PhoneWatchSync.shared.send(snapshot)
     }
     
     // Fetch and update times from HealthKit
@@ -236,17 +335,30 @@ final class AppSettings {
             if !hasManualWakeTimeOverride, let wakeTime = try await healthKitManager.fetchWakeUpTime() {
                 await MainActor.run {
                     print("📥 Updating wake time from HealthKit: \(wakeTime.hour):\(wakeTime.minute)")
+                    // Record the confirmation before the setters below publish
+                    // the widget snapshot, so it carries today's confirmation.
+                    if Calendar.current.isDateInToday(wakeTime.date) {
+                        self.healthKitWakeConfirmedDate = self.todayString
+                    }
+                    // Cache the HealthKit value so the user can restore it after a manual change.
+                    self.healthKitWakeHour = wakeTime.hour
+                    self.healthKitWakeMinute = wakeTime.minute
+                    self.hasStoredHealthKitWakeTime = true
                     self.wakeHour = wakeTime.hour
                     self.wakeMinute = wakeTime.minute
                 }
             } else if hasManualWakeTimeOverride {
                 print("⏭️ Skipping wake time update - manual override active")
             }
-            
+
             // Fetch bedtime from sleep data (only if not manually overridden)
             if !hasManualBedtimeOverride, let bedtime = try await healthKitManager.fetchBedtime() {
                 await MainActor.run {
                     print("📥 Updating bedtime from HealthKit: \(bedtime.hour):\(bedtime.minute)")
+                    // Cache the HealthKit value so the user can restore it after a manual change.
+                    self.healthKitBedtimeHour = bedtime.hour
+                    self.healthKitBedtimeMinute = bedtime.minute
+                    self.hasStoredHealthKitBedtime = true
                     self.bedtimeHour = bedtime.hour
                     self.bedtimeMinute = bedtime.minute
                 }
@@ -256,6 +368,20 @@ final class AppSettings {
         } catch {
             print("HealthKit error: \(error.localizedDescription)")
         }
+    }
+
+    func restoreHealthKitWakeTime() {
+        guard hasStoredHealthKitWakeTime else { return }
+        hasManualWakeTimeOverride = false
+        wakeHour = healthKitWakeHour
+        wakeMinute = healthKitWakeMinute
+    }
+
+    func restoreHealthKitBedtime() {
+        guard hasStoredHealthKitBedtime else { return }
+        hasManualBedtimeOverride = false
+        bedtimeHour = healthKitBedtimeHour
+        bedtimeMinute = healthKitBedtimeMinute
     }
 
     var wakeTimeDate: Date {
@@ -293,12 +419,16 @@ final class AppSettings {
     }
 
     func confirmDailyWakeTime(wakeH: Int, wakeM: Int, bedH: Int, bedM: Int) {
+        // Set the confirmation date first so the widget snapshots published by
+        // the wake time setters below are already marked as today's.
+        lastDailyWakeDate = todayString
         wakeHour = wakeH
         wakeMinute = wakeM
         bedtimeHour = bedH
         bedtimeMinute = bedM
-        lastDailyWakeDate = todayString
-        
+
+        publishWidgetSnapshot()
+
         // Update notifications with new times (fallback for app-open-only mode)
         Task {
             await scheduleNotifications()
@@ -354,9 +484,13 @@ final class AppSettings {
         print("✅ Background update completed - notifications rescheduled")
     }
 
-    private var todayString: String {
+    private static let dayFormatter: DateFormatter = {
         let f = DateFormatter()
         f.dateFormat = "yyyy-MM-dd"
-        return f.string(from: Date())
+        return f
+    }()
+
+    private var todayString: String {
+        Self.dayFormatter.string(from: Date())
     }
 }

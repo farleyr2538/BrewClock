@@ -64,7 +64,6 @@ struct ContentView: View {
                         .tag(1)
                 }
                 .tint(Color.appAccent)
-                .preferredColorScheme(viewModel.selectedTab == 0 ? .light : .dark)
                 .transition(.opacity.combined(with: .offset(y: 40)))
             }
         }

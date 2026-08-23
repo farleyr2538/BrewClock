@@ -44,7 +44,9 @@ struct MorningCountdownWidgetView: View {
     }
 
     var body: some View {
-        if isWindowPassed {
+        if !entry.isWakeTimeForToday {
+            MorningWaitingView()
+        } else if isWindowPassed {
             windowPassedView
         } else if isReady {
             readyView
@@ -139,7 +141,7 @@ struct MorningCountdownWidgetView: View {
     let now = Date()
     let wake = Calendar.current.date(byAdding: .hour, value: -3, to: now) ?? now
     let caffeine = Calendar.current.date(byAdding: .minute, value: 90, to: wake) ?? now
-    MorningEntry(date: now, wakeTime: wake, caffeineTime: caffeine)
+    MorningEntry(date: now, wakeTime: wake, caffeineTime: caffeine, isWakeTimeForToday: true)
 }
 
 #Preview("Window Passed", as: .systemSmall) {
@@ -148,5 +150,12 @@ struct MorningCountdownWidgetView: View {
     let now = Date()
     let wake = Calendar.current.date(byAdding: .hour, value: -7, to: now) ?? now
     let caffeine = Calendar.current.date(byAdding: .minute, value: 90, to: wake) ?? now
-    MorningEntry(date: now, wakeTime: wake, caffeineTime: caffeine)
+    MorningEntry(date: now, wakeTime: wake, caffeineTime: caffeine, isWakeTimeForToday: true)
+}
+
+#Preview("No Wake Time Yet", as: .systemSmall) {
+    MorningCountdownWidget()
+} timeline: {
+    let now = Date()
+    MorningEntry(date: now, wakeTime: now, caffeineTime: now, isWakeTimeForToday: false)
 }

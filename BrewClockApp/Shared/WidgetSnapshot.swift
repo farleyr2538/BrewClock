@@ -35,10 +35,14 @@ struct WidgetSnapshot: Codable {
         !confirmedDay.isEmpty && confirmedDay == Self.dayString(for: date)
     }
 
-    /// Same "yyyy-MM-dd" format the app uses for its daily-confirmation keys.
-    static func dayString(for date: Date) -> String {
+    private static let dayFormatter: DateFormatter = {
         let f = DateFormatter()
         f.dateFormat = "yyyy-MM-dd"
-        return f.string(from: date)
+        return f
+    }()
+
+    /// Same "yyyy-MM-dd" format the app uses for its daily-confirmation keys.
+    static func dayString(for date: Date) -> String {
+        dayFormatter.string(from: date)
     }
 }

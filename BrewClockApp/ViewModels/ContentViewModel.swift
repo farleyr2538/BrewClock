@@ -7,7 +7,6 @@ final class ContentViewModel {
     var selectedTab = 0
     var showHealthKitAuth = false
     var showNotificationPermission = false
-    private var hasSetInitialTab = false
 
     init(settings: AppSettings) {
         self.settings = settings
@@ -18,17 +17,6 @@ final class ContentViewModel {
     func handleInitialAppear() {
         if !settings.shouldShowOnboarding && settings.shouldShowHealthKitPrompt {
             showHealthKitAuth = true
-        }
-
-        if !hasSetInitialTab {
-            hasSetInitialTab = true
-            let now = Date()
-            let wakeTime = settings.wakeTimeDate
-            let hoursSinceWake = now.timeIntervalSince(wakeTime) / 3600
-
-            if hoursSinceWake > 5 {
-                selectedTab = 1
-            }
         }
     }
 

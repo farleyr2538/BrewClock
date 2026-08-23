@@ -8,6 +8,12 @@ final class SettingsViewModel {
         self.settings = settings
     }
 
+    private static let dateFormatter: DateFormatter = {
+        let f = DateFormatter()
+        f.dateFormat = "yyyy-MM-dd"
+        return f
+    }()
+
     // MARK: - Bindings
 
     var wakeTimeBinding: Binding<Date> {
@@ -15,12 +21,12 @@ final class SettingsViewModel {
             get: { self.settings.wakeTimeDate },
             set: { newDate in
                 let components = Calendar.current.dateComponents([.hour, .minute], from: newDate)
+                // Mark the override before setting the time so the widget
+                // snapshot published by the setters counts as today's data.
+                self.settings.hasManualWakeTimeOverride = true
+                self.settings.manualOverrideDate = Self.dateFormatter.string(from: Date())
                 self.settings.wakeHour = components.hour ?? 7
                 self.settings.wakeMinute = components.minute ?? 0
-                self.settings.hasManualWakeTimeOverride = true
-                let formatter = DateFormatter()
-                formatter.dateFormat = "yyyy-MM-dd"
-                self.settings.manualOverrideDate = formatter.string(from: Date())
             }
         )
     }
@@ -30,12 +36,12 @@ final class SettingsViewModel {
             get: { self.settings.bedtimeDate },
             set: { newDate in
                 let components = Calendar.current.dateComponents([.hour, .minute], from: newDate)
+                // Mark the override before setting the time so the HealthKit
+                // background task sees the flag before it can check it.
+                self.settings.hasManualBedtimeOverride = true
+                self.settings.manualOverrideDate = Self.dateFormatter.string(from: Date())
                 self.settings.bedtimeHour = components.hour ?? 22
                 self.settings.bedtimeMinute = components.minute ?? 30
-                self.settings.hasManualBedtimeOverride = true
-                let formatter = DateFormatter()
-                formatter.dateFormat = "yyyy-MM-dd"
-                self.settings.manualOverrideDate = formatter.string(from: Date())
             }
         )
     }
@@ -52,6 +58,30 @@ final class SettingsViewModel {
                 }
             }
         )
+    }
+
+    // MARK: - HealthKit Restore
+
+    var canRestoreHealthKitWakeTime: Bool {
+        settings.useHealthKitData &&
+        settings.hasStoredHealthKitWakeTime &&
+        (settings.wakeHour != settings.healthKitWakeHour || settings.wakeMinute != settings.healthKitWakeMinute)
+    }
+
+    var canRestoreHealthKitBedtime: Bool {
+        settings.useHealthKitData &&
+        settings.hasStoredHealthKitBedtime &&
+        (settings.bedtimeHour != settings.healthKitBedtimeHour || settings.bedtimeMinute != settings.healthKitBedtimeMinute)
+    }
+
+    func restoreHealthKitWakeTime() {
+        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        settings.restoreHealthKitWakeTime()
+    }
+
+    func restoreHealthKitBedtime() {
+        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        settings.restoreHealthKitBedtime()
     }
 
     // MARK: - Actions

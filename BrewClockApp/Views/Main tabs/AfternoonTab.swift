@@ -94,9 +94,30 @@ struct AfternoonTab: View {
                     
                     // Legend
                     HStack(spacing: 16) {
-                        ChartLegendItem(color: Color.appCoffeeBrown, label: "Caffeine %", style: .circle)
-                        ChartLegendItem(color: Color.appCoffeeGreen.opacity(0.6), label: "50% half-life", style: .line)
-                        ChartLegendItem(color: Color.appAccentCool.opacity(0.6), label: "Bedtime", style: .thinLine)
+                        HStack(spacing: 6) {
+                            Circle()
+                                .fill(Color.appCoffeeBrown)
+                                .frame(width: 7, height: 7)
+                            Text("Caffeine %")
+                                .font(.system(size: 11, weight: .medium))
+                                .foregroundStyle(Color.appTextMuted)
+                        }
+                        HStack(spacing: 6) {
+                            RoundedRectangle(cornerRadius: 2)
+                                .fill(Color.appCoffeeGreen.opacity(0.6))
+                                .frame(width: 14, height: 2.5)
+                            Text("50% half-life")
+                                .font(.system(size: 11, weight: .medium))
+                                .foregroundStyle(Color.appTextMuted)
+                        }
+                        HStack(spacing: 6) {
+                            RoundedRectangle(cornerRadius: 1)
+                                .fill(Color.appAccentCool.opacity(0.6))
+                                .frame(width: 14, height: 2)
+                            Text("Bedtime")
+                                .font(.system(size: 11, weight: .medium))
+                                .foregroundStyle(Color.appTextMuted)
+                        }
                     }
                     .padding(.top, 12)
                     
